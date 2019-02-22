@@ -119,6 +119,10 @@ public class Ringer {
             PULSE_PRIMING_AMPLITUDE.length, PULSE_RAMPING_AMPLITUDE.length);
     }
 
+    private static final long[] FAIRPHONE_VIBRATION_PATTERN = {0, 600, 900, 500, 800, 800, 1500};
+
+    private static final int[] FAIRPHONE_VIBRATION_AMPLITUDE = {0, 255, 0, 255, 0, 255, 0};
+
     private static final long[] SIMPLE_VIBRATION_PATTERN = {
             0, // No delay before starting
             1000, // How long to vibrate
@@ -223,6 +227,10 @@ public class Ringer {
         mNotificationManager = notificationManager;
         mAccessibilityManagerAdapter = accessibilityManagerAdapter;
 
+        // TODO: Vibration pattern can't be overlay-ed, hard-code custom pattern here.
+        mDefaultVibrationEffect = VibrationEffect.createWaveform(FAIRPHONE_VIBRATION_PATTERN,
+                    FAIRPHONE_VIBRATION_AMPLITUDE, REPEAT_SIMPLE_VIBRATION_AT);
+        /*
         if (mContext.getResources().getBoolean(R.bool.use_simple_vibration_pattern)) {
             mDefaultVibrationEffect = mVibrationEffectProxy.createWaveform(SIMPLE_VIBRATION_PATTERN,
                     SIMPLE_VIBRATION_AMPLITUDE, REPEAT_SIMPLE_VIBRATION_AT);
@@ -230,6 +238,7 @@ public class Ringer {
             mDefaultVibrationEffect = mVibrationEffectProxy.createWaveform(PULSE_PATTERN,
                     PULSE_AMPLITUDE, REPEAT_VIBRATION_AT);
         }
+        */
 
         mIsHapticPlaybackSupportedByDevice =
                 mSystemSettingsUtil.isHapticPlaybackSupported(mContext);
