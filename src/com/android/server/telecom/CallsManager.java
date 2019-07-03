@@ -4014,7 +4014,11 @@ public class CallsManager extends Call.ListenerBase
                     (dialedNumber.startsWith("2") && dialedNumber.length() <= 2) ||
                     dialedNumber.equals("3") ||
                     dialedNumber.equals("4") ||
-                    dialedNumber.equals("5"));
+                    dialedNumber.equals("5") ||
+                    dialedNumber.equals("6") ||
+                    dialedNumber.equals("7") ||
+                    dialedNumber.equals("8") ||
+                    dialedNumber.equals("9"));
         }
         return false;
     }
