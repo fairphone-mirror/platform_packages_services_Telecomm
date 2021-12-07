@@ -3111,6 +3111,7 @@ public class CallsManager extends Call.ListenerBase
                 // call which was disconnected is a member of a conference (don't want to auto
                 // un-hold the conference if we remove a member of the conference).
                 if (!isDisconnectingChildCall && foregroundCall != null
+                        && !foregroundCall.isDisconnectingChildCall()
                         && foregroundCall.getState() == CallState.ON_HOLD) {
                     foregroundCall.unhold();
                 }
