@@ -2430,6 +2430,8 @@ public class Call implements CreateConnectionResponse, EventManager.Loggable,
         setLocallyDisconnecting(true);
         maybeSetCallAsDisconnectingChild();
 
+        maybeSetChildCallAsDisconnecting();
+
         if (mState == CallState.NEW || mState == CallState.SELECT_PHONE_ACCOUNT ||
                 mState == CallState.CONNECTING) {
             Log.v(this, "Aborting call %s", this);
@@ -2453,6 +2455,14 @@ public class Call implements CreateConnectionResponse, EventManager.Loggable,
                 // association between call and connection service severed, see
                 // {@link CallsManager#markCallAsDisconnected}.
                 mConnectionService.disconnect(this);
+            }
+        }
+    }
+
+    private void maybeSetChildCallAsDisconnecting() {
+        if (mParentCall == null) {
+            for (Call childCall : getChildCalls()) {
+                childCall.maybeSetCallAsDisconnectingChild();
             }
         }
     }
