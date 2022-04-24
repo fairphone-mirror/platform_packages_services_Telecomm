@@ -2777,7 +2777,8 @@ public class CallsManager extends Call.ListenerBase
         List<PhoneAccountHandle> allAccounts =
                 mPhoneAccountRegistrar.getCallCapablePhoneAccounts(handle.getScheme(), false, user,
                         capabilities,
-                        isEmergency ? 0 : PhoneAccount.CAPABILITY_EMERGENCY_CALLS_ONLY);
+                        0
+                        /*isEmergency ? 0 : PhoneAccount.CAPABILITY_EMERGENCY_CALLS_ONLY*/);// add by T2M.zhangrenjie for FP4-1607 2021-07-21 end
 
         // If no phone account is found, let's query emergency call only account again.
         // That is happening while emergency account has capability CAPABILITY_EMERGENCY_CALLS_ONLY.
@@ -3115,6 +3116,7 @@ public class CallsManager extends Call.ListenerBase
                 // call which was disconnected is a member of a conference (don't want to auto
                 // un-hold the conference if we remove a member of the conference).
                 if (!isDisconnectingChildCall && foregroundCall != null
+                        && !foregroundCall.isDisconnectingChildCall()
                         && foregroundCall.getState() == CallState.ON_HOLD) {
                     foregroundCall.unhold();
                 }
