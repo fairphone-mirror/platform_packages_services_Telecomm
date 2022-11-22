@@ -2398,6 +2398,10 @@ public class InCallController extends CallsManagerListenerBase implements
                 InCallServiceInfo info = entry.getKey();
                 ComponentName componentName = info.getComponentName();
 
+                if (info == null) {
+                    continue;
+                }
+
                 // If specified, skip ICS if it matches the package name.  Used for cases where on
                 // ICS makes an update to extras and we want to skip updating the same ICS with the
                 // change that it implemented.
