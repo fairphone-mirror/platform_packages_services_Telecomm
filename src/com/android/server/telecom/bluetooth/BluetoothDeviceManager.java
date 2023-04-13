@@ -444,6 +444,7 @@ public class BluetoothDeviceManager {
                 == AudioDeviceInfo.TYPE_BLE_HEADSET) {
             mAudioManager.clearCommunicationDevice();
         }
+        mLeAudioSetAsCommunicationDevice = false;
     }
 
     public void clearHearingAidCommunicationDevice() {
@@ -452,8 +453,8 @@ public class BluetoothDeviceManager {
         if (!mHearingAidSetAsCommunicationDevice) {
             return;
         }
-        mHearingAidSetAsCommunicationDevice = false;
 
+        mHearingAidSetAsCommunicationDevice = false;
         if (mAudioManager == null) {
             Log.i(this, "clearHearingAidCommunicationDevice: mAudioManager is null");
             return;
@@ -464,15 +465,12 @@ public class BluetoothDeviceManager {
                 == AudioDeviceInfo.TYPE_HEARING_AID) {
             mAudioManager.clearCommunicationDevice();
         }
+        mHearingAidSetAsCommunicationDevice = false;
     }
 
-    public boolean setLeAudioCommunicationDevice() {
-        Log.i(this, "setLeAudioCommunicationDevice");
-
-        if (mLeAudioSetAsCommunicationDevice) {
-            Log.i(this, "setLeAudioCommunicationDevice already set");
-            return true;
-        }
+    public boolean setLeAudioCommunicationDevice(BluetoothDevice bleDevice) {
+        Log.i(this, "setLeAudioCommunicationDevice " + bleDevice
+                + " mLeAudioSetAsCommunicationDevice = " + mLeAudioSetAsCommunicationDevice);
 
         if (mAudioManager == null) {
             Log.w(this, " mAudioManager is null");
@@ -487,7 +485,8 @@ public class BluetoothDeviceManager {
         }
 
         for (AudioDeviceInfo device : devices) {
-            Log.i(this, " Available device type:  " + device.getType());
+            Log.i(this, " Available device type:  " + device.getType()
+                    + ":: address: " + device.getAddress());
             if (device.getType() == AudioDeviceInfo.TYPE_BLE_HEADSET) {
                 bleHeadset = device;
                 break;
@@ -573,7 +572,7 @@ public class BluetoothDeviceManager {
             BluetoothDevice device = mLeAudioDevicesByAddress.get(address);
             if (mBluetoothAdapter.setActiveDevice(
                     device, BluetoothAdapter.ACTIVE_DEVICE_ALL)) {
-                return setLeAudioCommunicationDevice();
+                return setLeAudioCommunicationDevice(device);
             }
             return false;
         } else if (mHearingAidDevicesByAddress.containsKey(address)) {
