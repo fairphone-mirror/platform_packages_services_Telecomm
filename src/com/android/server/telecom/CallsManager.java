@@ -517,6 +517,7 @@ public class CallsManager extends Call.ListenerBase
 
     private final String ACTION_MSIM_VOICE_CAPABILITY_CHANGED =
             "org.codeaurora.intent.action.MSIM_VOICE_CAPABILITY_CHANGED";
+    private long mStartErrorDialogLastTime;
     /**
      * Listener to PhoneAccountRegistrar events.
      */
@@ -6648,10 +6649,14 @@ public class CallsManager extends Call.ListenerBase
      * @param messageId The string resource id.
      */
     private void showErrorMessage(int messageId) {
+        if(System.currentTimeMillis() - mStartErrorDialogLastTime < 2000) {
+            return;
+        }
         final Intent errorIntent = new Intent(mContext, ErrorDialogActivity.class);
         errorIntent.putExtra(ErrorDialogActivity.ERROR_MESSAGE_ID_EXTRA, messageId);
         errorIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         mContext.startActivityAsUser(errorIntent, UserHandle.CURRENT);
+        mStartErrorDialogLastTime = System.currentTimeMillis();
     }
 
     /**
