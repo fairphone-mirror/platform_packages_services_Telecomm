@@ -1665,6 +1665,7 @@ public class ConnectionServiceWrapper extends ServiceBinder implements
                         }
                     }
                 };
+
                 if (mScheduledExecutor != null && !mScheduledExecutor.isShutdown()) {
                     try {
                         // Post cleanup to the executor service and cache the future,
@@ -1680,7 +1681,6 @@ public class ConnectionServiceWrapper extends ServiceBinder implements
                 } else {
                     Log.w(this, "createConference: Scheduled executor is null or shutdown");
                 }
-
                 if (mServiceInterface != null) {
                     try {
                         mServiceInterface.createConference(
@@ -1698,7 +1698,7 @@ public class ConnectionServiceWrapper extends ServiceBinder implements
                     }
                 } else {
                     Log.w(this,"Failure to createConference -- %s", getComponentName());
-                    mPendingResponses.remove(callId).handleCreateConferenceFailure(
+                    mPendingResponses.remove(callId).handleCreateConnectionFailure(
                             new DisconnectCause(DisconnectCause.ERROR));
                 }
             }
@@ -1806,6 +1806,7 @@ public class ConnectionServiceWrapper extends ServiceBinder implements
                         }
                     }
                 };
+
                 if (mScheduledExecutor != null && !mScheduledExecutor.isShutdown()) {
                     try {
                         // Post cleanup to the executor service and cache the future,
