@@ -1676,10 +1676,12 @@ public class CallsManager extends Call.ListenerBase
             }
         }
 
-        boolean isRttSettingOn = isRttSettingOn(phoneAccountHandle);
+        /*boolean isRttSettingOn = isRttSettingOn(phoneAccountHandle);
         if (isRttSettingOn ||
                 extras.getBoolean(TelecomManager.EXTRA_START_CALL_WITH_RTT, false)) {
-            Log.i(this, "Incoming call requesting RTT, rtt setting is %b", isRttSettingOn);
+            Log.i(this, "Incoming call requesting RTT, rtt setting is %b", isRttSettingOn);*/
+        if (extras.getBoolean(TelecomManager.EXTRA_START_CALL_WITH_RTT, false)) {
+            Log.i(this, "Incoming call requesting RTT");
             call.createRttStreams();
             // Even if the phone account doesn't support RTT yet, the connection manager might
             // change that. Set this to check it later.
@@ -2404,7 +2406,8 @@ public class CallsManager extends Call.ListenerBase
 
                     boolean isVoicemail = isVoicemail(callToUse.getHandle(), accountToUse);
 
-                    int phoneId = SubscriptionManager.getPhoneId(
+                    //[FEATURE]-Add-Begin by shaopan.tang 2025-03-17 FPS-2516 Implement RTT function
+                    /*int phoneId = SubscriptionManager.getPhoneId(
                             mPhoneAccountRegistrar.getSubscriptionIdForPhoneAccount(
                             callToUse.getTargetPhoneAccount()));
                     boolean isRttSettingOn = isRttSettingOn(phoneAccountHandle);
@@ -2415,7 +2418,11 @@ public class CallsManager extends Call.ListenerBase
                             && extras.getBoolean(TelecomManager.EXTRA_START_CALL_WITH_RTT,
                             false)))) {
                         Log.d(this, "Outgoing call requesting RTT, rtt setting is %b",
-                                isRttSettingOn);
+                                isRttSettingOn);*/
+                    if (!isVoicemail && extras != null
+                            && extras.getBoolean(TelecomManager.EXTRA_START_CALL_WITH_RTT, false)) {
+                        Log.d(this, "Outgoing call requesting RTT");
+                    //[FEATURE]-Add-End by shaopan.tang
                         if (callToUse.isEmergencyCall() || (accountToUse != null
                                 && accountToUse.hasCapabilities(PhoneAccount.CAPABILITY_RTT))) {
                             // If the call requested RTT and it's an emergency call, ignore the
@@ -3893,7 +3900,7 @@ public class CallsManager extends Call.ListenerBase
         mProximitySensorManager.turnOff(screenOnImmediately);
     }
 
-    private boolean isRttSettingOn(PhoneAccountHandle handle) {
+    /*private boolean isRttSettingOn(PhoneAccountHandle handle) {
         int phoneId = SubscriptionManager.getPhoneId(
           mPhoneAccountRegistrar.getSubscriptionIdForPhoneAccount(handle));
         if (!SubscriptionManager.isValidPhoneId(phoneId)) {
@@ -3920,7 +3927,7 @@ public class CallsManager extends Call.ListenerBase
         if (carrierConfigManager == null) return new PersistableBundle();
         PersistableBundle result = carrierConfigManager.getConfigForSubId(subscriptionId);
         return result == null ? new PersistableBundle() : result;
-    }
+    }*/
 
     void phoneAccountSelected(Call call, PhoneAccountHandle account, boolean setDefault) {
         if (!mCalls.contains(call)) {
