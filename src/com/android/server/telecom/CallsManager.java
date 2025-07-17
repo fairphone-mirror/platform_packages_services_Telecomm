@@ -5766,7 +5766,7 @@ public class CallsManager extends Call.ListenerBase
         // Only broadcast state change for calls that are being tracked.
         if (mCalls.contains(call)) {
             updateCanAddCall();
-            updateHasActiveRttCall();
+            //updateHasActiveRttCall();//[BUG]-Modify by shaopan.tang 2025-07-17 FPS-3171 RTT call can not resume after been holded
             for (CallsManagerListener listener : mListeners) {
                 listener.onCallStateChanged(call, oldState, newState);
             }
