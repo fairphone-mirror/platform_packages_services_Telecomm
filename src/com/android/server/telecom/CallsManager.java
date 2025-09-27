@@ -5953,6 +5953,16 @@ public class CallsManager extends Call.ListenerBase
                     call -> phoneAccountHandle.equals(call.getTargetPhoneAccount()));
         }
 
+        // add by T2M.renjie.zhang for FPSW-289 2025-09-28 begin
+        Uri handle = excludeCall.getOriginalHandle();
+        if (mMmiUtils.isPotentialInCallMMICode(handle)) {
+            String dialString = handle.getSchemeSpecificPart();
+
+            Log.i(this, "getNumCallsWithState dialString = " + dialString + ",need to make room for in call mmi code.");
+            return (int) callsStream.count() - 1;
+        }
+        // add by T2M.renjie.zhang for FPSW-289 2025-09-28 begin
+
         return (int) callsStream.count();
     }
 
